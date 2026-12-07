@@ -1,18 +1,19 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
-import { API_URL } from './vue.config.js'
+import { API_URL } from './config.js'
 import AnimalList from './components/AnimalList.vue'
 import AnimalForm from './components/AnimalForm.vue'
+import SearchFilter from './components/SearchFilter.vue'
 const animals = ref([])
 const loading = ref(true)
 const error = ref('')
 const actionError = ref('')
 const search = ref('')
 const saving = ref(false)
-const sortAnimals = list => [...list].sort((a, b) => a.species.localeCompare(b.species) || a.name.localeCompare(b.name))
+const sortAnimals = list => [...list].sort((a, b) => a.animalSpecies.localeCompare(b.animalSpecies) || a.animalName.localeCompare(b.animalName))
 const filtered = computed(() => { const q = search.value.trim().toLowerCase()
   if (!q) return animals.value
-  return animals.value.filter(a => [a.name, a.species, a.habitat].some(v => v.toLowerCase().includes(q)))
+  return animals.value.filter(a => [a.animalName, a.animalSpecies, a.coloration].some(v => v.toLowerCase().includes(q)))
 })
 async function loadAnimals() { loading.value = true 
   error.value = ''
@@ -37,7 +38,7 @@ async function addAnimal(newAnimal) { saving.value = true
   catch (err) { actionError.value = `Could not add the animal: ${err.message}` } 
   finally { saving.value = false }
 }
-async function deleteAnimal(animal) { if (!window.confirm(`Delete ${animal.name} the ${animal.species}?`)) return
+async function deleteAnimal(animal) { if (!window.confirm(`Delete ${animal.animalName} the ${animal.animalSpecies}?`)) return
   try { await request(`/api/animals/${animal._id}`, { method: 'DELETE' })
     animals.value = animals.value.filter(a => a._id !== animal._id)
   } 
@@ -53,6 +54,8 @@ onMounted(loadAnimals)
     </header>
     <section>
       <SearchFilter v-model="search" :count="filtered.length"/>
+      <p v-if="loading">Loading animals…</p>
+      <p v-else-if="error" class="status error">{{ error }} <button type="button" @click="loadAnimals">Retry</button></p>
     </section>
     <section>
       <AnimalForm :saving="saving" @add="addAnimal" />

@@ -12,7 +12,7 @@ const groups = computed(() => { const map = {}
 </script>
 <template>
     <p v-if="animals.length === 0" class="status">No animals match.</p>
-    <div v-for="group in groups" :key="group.animalSpecies" class="species-group">
+    <div v-for="group in groups" :key="group.species" class="species-group">
         <h2 class="sectionTitle3">{{ group.species }}</h2>
         <div class="card-grid">
             <AnimalCard

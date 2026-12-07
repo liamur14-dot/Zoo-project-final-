@@ -8,29 +8,29 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get('/api', async (req, res) => {
+app.get(['/api', '/api/animals'], async (req, res) => {
   try {
     const animals = await Animal.find()
       .collation({ locale: 'en', strength: 2 })
-      .sort({ species: 1, name: 1 });
+      .sort({ animalName: 1, animalSpecies: 1 });
     res.json(animals);
   } catch (err) { res.status(500).json({ error: 'Failed to load animals' }); }
 });
 
 app.post('/api/animals', async (req, res) => {
   try {
-    const { animalName, animalSpecies, weight, height, coloration, gender_Male} = req.body;
-    const animal = await Animal.create({ animalName, animalSpecies, weight, height, coloration, gender_Male });
+    const { animalName, animalSpecies, age, weight, height, coloration, gender_Male} = req.body;
+    const animal = await Animal.create({ animalName, animalSpecies, age, weight, height, coloration, gender_Male });
     res.status(201).json(animal);
   } catch (err) { res.status(400).json({ error: err.message }); }
 });
 
 app.put('/api/animals/:id', async (req, res) => {
   try {
-    const { animalName, animalSpecies, weight, height, coloration, gender_Male} = req.body;
+    const { animalName, animalSpecies, age, weight, height, coloration, gender_Male} = req.body;
     const animal = await Animal.findByIdAndUpdate(
       req.params.id,
-      {animalName, animalSpecies, weight, height, coloration, gender_Male},
+      {animalName, animalSpecies, age, weight, height, coloration, gender_Male},
       { new: true, runValidators: true, omitUndefined: true }
     );
     if (!animal) return res.status(404).json({ error: 'Animal not found' })

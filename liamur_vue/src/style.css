@@ -25,7 +25,7 @@ body {
    flex-wrap: wrap;
    justify-content: space-evenly;
    gap: 10px 10px; 
-   background: #ffffff;
+   background: #4ed15b;
    color: rgb(0, 0, 0);
 }
 .grid-container-2 {
@@ -34,14 +34,14 @@ body {
    grid-template-rows: auto;
    row-gap: 20px;
    column-gap: 50px;
-   background: #ffffff;
+   background: #4ed15b;
    color: rgb(0, 0, 0);
 }
 .grid-container-3 {
    display: grid;
    grid-template-columns: 1fr;
    row-gap: 10px; 
-   background: #ffffff;
+   background: #4ed15b;
    color: rgb(0, 0, 0);
 }
 .grid-container-4 {
@@ -49,11 +49,11 @@ body {
    grid-template-columns: repeat(5, 1fr);
    row-gap: 10px; 
    column-gap: 10px;
-   background: #ffffff;
+   background: #4ed15b;
    color: rgb(0, 0, 0);
 }
 header {
-   background: #ffffff;
+   background: #4ed15b;
    color: rgb(0, 0, 0);
    padding: 10px;
    min-height: 30px;
@@ -81,8 +81,10 @@ article {
    font-size: medium;
 }
 .sectionTitle3 {
-   text-align: left;
+   text-align: center;
+   text-decoration: underline;
    font-size: large;
+   background: #4ed15b;
 }
 aside {
    width: auto;
@@ -144,7 +146,7 @@ textarea {
    position: fixed;
    display: none;
    inset: 0;
-   background: rgba(0, 0, 0, 0.5);
+   background: #4ed15b;
    align-items: center;
    justify-content: center;
 }

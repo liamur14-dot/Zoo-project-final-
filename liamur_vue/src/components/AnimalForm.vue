@@ -1,10 +1,10 @@
 <script>
 export default {
     name: "AnimalForm",
-    props: { animal: {type: Object, default: null } },
+    props: { animal: {type: Object, default: null }, saving: Boolean },
     emits: ["add", "cancel-edit"],
     data() {
-        return { animalName: "", animalSpecies: "", age: "", weight: "", height: "", coloration: "", gender_Male: "", error: ""};
+       return { animalName: "", animalSpecies: "", age: "", weight: "", height: "", coloration: "", gender_Male: false, error: ""}
     },
     computed: {
         isEditing() { 
@@ -15,11 +15,11 @@ export default {
         handler(value) {
             ((this.animalName = value ? value.animalName : ""),
             (this.animalSpecies = value ? value.animalSpecies : ""),
-            (this.age = value ? String(value.age) : ""),
+            (this.age = value ? value.age : ""),
             (this.weight = value ? value.weight : ""),
             (this.height = value ? value.height : ""),
             (this.coloration = value ? value.coloration : ""),
-            (this.gender_Male = value ? value.gender_Male : ""),
+            (this.gender_Male = value ? value.gender_Male : false),
             (this.error = "") );
         },
     },},
@@ -44,7 +44,7 @@ export default {
 <template>
     <section class="pannel">
         <h2> {{ isEditing ? "Edit animal" : "Add Animal" }} </h2>
-        <form @submit.prevent="submitForm">
+        <form class="animal-form" @submit.prevent="submitForm">
             <label>animalName<input v-model="animalName" required/></label>
             <label>animalSpecies<input v-model="animalSpecies" required/></label>
             <label>Age<input v-model.number="age" type="number" min="0" required/></label>
@@ -54,7 +54,7 @@ export default {
             <label>Is_Male<input v-model="gender_Male" type="checkbox"/></label>
             <p v-if="error" class="error" role="alert">{{ error }}</p>
             <div>
-                <button type="submit">
+                <button type="submit" :disabled="saving">
                     {{ isEditing ? "Save changes" : "Add animal" }}
                 </button>
                 <button v-if="isEditing" type="button" @click="cancel">Cancel</button>

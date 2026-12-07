@@ -2,7 +2,7 @@
 defineProps({
   animal: { type: Object, required: true }
 })
-defineEmits(['delete'])
+defineEmits(['delete', 'edit'])
 </script>
 <template>
 <article class="card">
@@ -16,6 +16,7 @@ defineEmits(['delete'])
         <li><strong>gender_Male:</strong> {{ animal.gender_Male }}</li>
     </ul>
     <div class="card-actions">
+      <button type="button" @click="$emit('edit', animal)">Edit</button>
       <button type="button" class="danger" @click="$emit('delete', animal)">Delete</button>
     </div>
 </article>

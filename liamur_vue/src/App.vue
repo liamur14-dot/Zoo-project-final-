@@ -10,6 +10,7 @@ const error = ref('')
 const actionError = ref('')
 const search = ref('')
 const saving = ref(false)
+const editingAnimal = ref(null)
 const sortAnimals = list => [...list].sort((a, b) => a.animalSpecies.localeCompare(b.animalSpecies) || a.animalName.localeCompare(b.animalName))
 const filtered = computed(() => { const q = search.value.trim().toLowerCase()
   if (!q) return animals.value
@@ -38,9 +39,25 @@ async function addAnimal(newAnimal) { saving.value = true
   catch (err) { actionError.value = `Could not add the animal: ${err.message}` } 
   finally { saving.value = false }
 }
+async function updateAnimal(id, changes) { saving.value = true
+  try { const updated = await request(`/api/animals/${id}`, { method: 'PUT', body: JSON.stringify(changes) })
+    animals.value = sortAnimals(animals.value.map(a => (a._id === id ? updated : a)))
+    editingAnimal.value = null
+  } 
+  catch (err) { actionError.value = `Could not save changes: ${err.message}` } 
+  finally { saving.value = false }
+}
+async function saveAnimal(data) { if (editingAnimal.value) await updateAnimal(editingAnimal.value._id, data)
+  else await addAnimal(data)
+}
+function startEdit(animal) { editingAnimal.value = animal
+  actionError.value = ''
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 async function deleteAnimal(animal) { if (!window.confirm(`Delete ${animal.animalName} the ${animal.animalSpecies}?`)) return
   try { await request(`/api/animals/${animal._id}`, { method: 'DELETE' })
     animals.value = animals.value.filter(a => a._id !== animal._id)
+    if (editingAnimal.value?._id === animal._id) editingAnimal.value = null
   } 
   catch (err) { actionError.value = `Could not delete: ${err.message}` }
 }
@@ -58,13 +75,14 @@ onMounted(loadAnimals)
       <p v-else-if="error" class="status error">{{ error }} <button type="button" @click="loadAnimals">Retry</button></p>
     </section>
     <section>
-      <AnimalForm :saving="saving" @add="addAnimal" />
+       <AnimalForm :animal="editingAnimal" :saving="saving" @add="saveAnimal" @cancel-edit="editingAnimal = null" />
     </section>
     <section id="animals">
       <template v-if="!loading && !error">
         <p v-if="actionError" class="status error">{{ actionError }}</p>
         <AnimalList
           :animals="filtered"
+          @edit="startEdit"
           @delete="deleteAnimal"
         />
       </template>

@@ -33,7 +33,7 @@ app.put('/api/animals/:id', async (req, res) => {
       {animalName, animalSpecies, weight, height, coloration, gender_Male},
       { new: true, runValidators: true, omitUndefined: true }
     );
-    if (!animal) return res.status(404).json({ error: 'Animal not found' });
+    if (!animal) return res.status(404).json({ error: 'Animal not found' })
     res.json(animal);
   } catch (err) { res.status(400).json({ error: err.message }); }
 });

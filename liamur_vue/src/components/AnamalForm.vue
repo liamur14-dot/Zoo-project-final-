@@ -37,13 +37,13 @@ export default {
             }
             this.$emit("save-animal", {
                 _id: this.isEditing ? this.animal._id : null,
-                animalName,
-                animalSpecies,
-                age,
-                weight,
-                height,
-                coloration,
-                gender_Male,
+                animalName: this.isEditing ? this.animal.animalName : null,
+                animalSpecies: this.isEditing ? this.animal.animalSpecies : null,
+                age: this.isEditing ? this.animal.age : null,
+                weight: this.isEditing ? this.animal.weight : null,
+                height: this.isEditing ? this.animal.height : null,
+                coloration: this.isEditing ? this.animal.coloration : null,
+                gender_Male: this.isEditing ? this.animal.gender_Male : null,
             });
             if (!this.isEditing) {
                 ((this.species = ""), (this.name = ""), (this.age = ""), (this.habitat = ""), (this.diet = ""));

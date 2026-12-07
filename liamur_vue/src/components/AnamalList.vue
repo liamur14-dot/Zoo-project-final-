@@ -6,8 +6,8 @@ const props = defineProps({ animals: { type: Array, required: true } })
 
 const groups = computed(() => { const map = {}
     for (const animal of props.animals) {
-        if (!map[animal.species]) map[animal.species] = []
-            map[animal.species].push(animal)
+        if (!map[animal.speciesName]) map[animal.speciesName] = []
+            map[animal.speciesName].push(animal)
         }
     return Object.entries(map).map(([species, list]) => ({ species, list }))
 })

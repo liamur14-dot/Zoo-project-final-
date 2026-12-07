@@ -1,48 +1,17 @@
-<!DOCTYPE html> <html lang="en">
-<head> 
-    <title>Connecticut Zoo</title> 
-    <link rel="stylesheet" href="style.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-</head> 
-<body> <div class="window"> <div class="content">
-    <header class="grid-container-1">
-        <div>
-            test
-        </div>
-        <div>
-            test
-        </div>
-    </header>
-    <section class="grid-container-2">
-        <div>
-            test
-        </div>
-        <div>
-            test
-        </div>
-    </section>
-    <section class="grid-container-3">
-        <div>
-            test
-        </div>
-        <div>
-            test
-        </div>
-    </section>
-    <section class="footer">
-        <div>
-            test
-        </div>
-    </section> 
-    <div class="backdrop" id="backdrop">
-        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <div class="modal-top"> 
-                <h2 id="modal-title"></h2>
-                <button type="button" class="close" id="close" aria-label="close">X</button>
-            </div>
-            <p class="date" id="modal-date"></p>
-            <p class="modal-content" id="modal-content"></p>
-        </div>
-    </div>
-</div> </div> </body> 
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
+    <title><%= htmlWebpackPlugin.options.title %></title>
+  </head>
+  <body>
+    <noscript>
+      <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    </noscript>
+    <div id="app"></div>
+    <!-- built files will be auto injected -->
+  </body>
 </html>

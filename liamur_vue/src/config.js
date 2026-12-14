@@ -1,1 +1,1 @@
-export const API_URL = 'https://zoo-project-final.onrender.com/'
+export const API_URL = 'https://zoo-project-final.onrender.com'
